@@ -1,0 +1,6 @@
+@NVE_201025_1135_HostAddress = http://localhost:5178
+
+GET {{NVE_201025_1135_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
