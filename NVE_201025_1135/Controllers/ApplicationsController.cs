@@ -14,7 +14,7 @@ namespace NVE_201025_1135.Controllers
         private readonly Mediator mediator = mediator;
 
         [HttpPost("personal")]
-        public async Task<ActionResult> AddPersonalAsync(PersonalVisitor personal) 
+        public async Task<ActionResult> AddPersonalAsync(PersonalVisitorDTO personal) 
         {
             if (personal == null)
                 return BadRequest();
@@ -24,7 +24,7 @@ namespace NVE_201025_1135.Controllers
         }
 
         [HttpPost("group")]
-        public async Task<ActionResult> AddGroupAsync(GroupApplicationContact group)
+        public async Task<ActionResult> AddGroupAsync(GroupApplicationContactDTO group)
         {
             if (group == null)
                 return BadRequest();
@@ -42,7 +42,7 @@ namespace NVE_201025_1135.Controllers
         }
 
         [HttpGet("personal/{email}")]
-        public async Task<ActionResult<IEnumerable<PersonalVisitor>>> GetPersonalVisitorsByEmail(string email)
+        public async Task<ActionResult<IEnumerable<PersonalVisitorDTO>>> GetPersonalVisitorsByEmail(string email)
         {
             var command = new GetPersonalVisitorsByEmailCommand(email);
             var list = await mediator.SendAsync(command);

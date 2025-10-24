@@ -5,7 +5,7 @@ namespace NVE_201025_1135.CQRS.PersonalVisitor
 {
     public class GetPersonalVisitorsByEmailCommand(string email) : IRequest<IEnumerable<PersonalVisitorDTO>>
     {
-        private string email = email;
+        private readonly string email = email;
 
         public class GetPersonalVisitorsByEmailCommandHandler(DbFor111025Context db) : IRequestHandler<GetPersonalVisitorsByEmailCommand, IEnumerable<PersonalVisitorDTO>>
         {

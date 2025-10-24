@@ -41,5 +41,22 @@
                 PassportNumber = personal.PassportNumber
             };
         }
+        public static explicit operator DB.PersonalVisitor(PersonalVisitorDTO personal)
+        {
+            return new DB.PersonalVisitor
+            {
+                Id = personal.Id,
+                ApplicationId = personal.ApplicationId,
+                LastName = personal.LastName,
+                FirstName = personal.FirstName,
+                MiddleName = personal.MiddleName,
+                Phone = personal.Phone,
+                Email = personal.Email,
+                Organization = personal.Organization,
+                BirthDate = personal.BirthDate,
+                PassportSeries = personal.PassportSeries,
+                PassportNumber = personal.PassportNumber
+            };
+        }
     }
 }
