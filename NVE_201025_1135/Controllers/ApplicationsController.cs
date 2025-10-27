@@ -24,7 +24,7 @@ namespace NVE_201025_1135.Controllers
         }
 
         [HttpPost("group")]
-        public async Task<ActionResult> AddGroupAsync(GroupApplicationContactDTO group)
+        public async Task<ActionResult> AddGroupAsync(GroupApplicationContactForAddDTO group)
         {
             if (group == null)
                 return BadRequest();
@@ -45,6 +45,14 @@ namespace NVE_201025_1135.Controllers
         public async Task<ActionResult<IEnumerable<PersonalVisitorDTO>>> GetPersonalVisitorsByEmail(string email)
         {
             var command = new GetPersonalVisitorsByEmailCommand(email);
+            var list = await mediator.SendAsync(command);
+            return !list.Any() ? NoContent() : Ok(list);
+        }
+
+        [HttpGet("group/{email}")]
+        public async Task<ActionResult<IEnumerable<GroupApplicationContactForGetDTO>>> GetListGroupContactByEmail(string email)
+        {
+            var command = new GetListGroupContactByEmailCommand(email);
             var list = await mediator.SendAsync(command);
             return !list.Any() ? NoContent() : Ok(list);
         }
